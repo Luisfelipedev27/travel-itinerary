@@ -19,6 +19,15 @@ gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# OpenAI API client
+gem "ruby-openai"
+
+# Markdown to HTML converter
+gem "redcarpet"
+
+# Load environment variables from .env
+gem "dotenv-rails"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
