@@ -1,0 +1,44 @@
+<%= turbo_stream.update "trip_result" do %>
+  <div class="mt-8 animate-fade-in">
+    <div class="bg-gradient-to-r from-amber-400 to-orange-500 rounded-t-3xl p-6 text-white">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold">Your Itinerary is Ready!</h2>
+          <p class="text-white/80">AI-crafted travel plan just for you</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white/10 backdrop-blur-xl rounded-b-3xl shadow-2xl border border-white/20 border-t-0 overflow-hidden">
+      <div class="p-8 lg:p-10">
+        <div class="travel-content">
+          <%= @result %>
+        </div>
+      </div>
+
+      <div class="bg-white/5 border-t border-white/10 p-6">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button onclick="window.print()"
+                  class="inline-flex items-center justify-center px-6 py-3 bg-white/10 border border-white/20 rounded-xl text-white font-medium hover:bg-white/20 transition-all group">
+            <svg class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            Print Itinerary
+          </button>
+          <a href="<%= trips_path %>"
+             class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-amber-400 to-orange-500 rounded-xl text-white font-bold hover:shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5 transition-all group">
+            <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Plan Another Trip
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
